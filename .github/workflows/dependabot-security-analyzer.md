@@ -137,7 +137,19 @@ Based on your analysis:
 
 ### 7. Add a comment with the analysis
 
-Leave a detailed comment on the PR with:
+Leave a detailed comment on the PR with. The comment is mandatory and must stand on its own: labels are only a quick summary and are NOT sufficient without the written analysis.
+
+The comment must explicitly include:
+- What you detected: whether the vulnerable dependency is actually exploitable in this codebase, only potentially reachable, or not meaningfully in use for this advisory
+- Which sources you used to reach that conclusion, prioritizing GitHub Security Advisories and other authoritative references
+- Snippets from the repository's own code that demonstrate why the vulnerable pattern is or is not exploitable in this specific codebase
+- A short explanation connecting the advisory's exploitation requirements to the observed code path
+
+If you conclude the dependency is exploitable, you must prove it in the comment with both:
+- external evidence: advisory or reference material describing the vulnerable pattern and exploitation conditions
+- internal evidence: repository code snippets showing the relevant import, call site, data flow, guard, or missing guard
+
+If you conclude it is NOT exploitable, you must still cite the sources reviewed and show the code snippets that support the missing exploit preconditions or safe usage.
 
 ```markdown
 ## 🔍 Dependabot Security Analysis
@@ -153,11 +165,34 @@ Leave a detailed comment on the PR with:
 - **Exploitation conditions**: [what input or conditions are required]
 - **References**: [links to advisory, PoC, or detailed write-ups]
 
+### Sources Used
+- [source 1]: [what it establishes about the vulnerable pattern or exploit conditions]
+- [source 2]: [what it establishes]
+- [source 3, if needed]: [what it establishes]
+
+### Detection Outcome
+- **Conclusion**: [Confirmed exploitable / Potential exposure but not confirmed / Not exploitable for this advisory]
+- **Why**: [short conclusion that directly answers what was detected]
+
 ### Code Analysis
 
 | File        | Line          | Uses Vulnerable Pattern | Exploit Preconditions Met | Adjacent Non-Advisory Risk | Risk                         |
 | ----------- | ------------- | ----------------------- | ------------------------- | -------------------------- | ---------------------------- |
 | [file path] | [line number] | ✅ / ❌                   | ✅ / ❌                     | None / [short note]        | 🔴 High / 🟡 Potential / 🟢 Low |
+
+### Repository Evidence
+
+```[language]
+[snippet showing the import, call site, or wrapper usage from the repository]
+```
+
+Why this matters: [explain how this snippet matches or does not match the advisory's vulnerable pattern]
+
+```[language]
+[snippet showing user-controlled input, sanitization, validation, hardcoded-only input, or another relevant precondition from the repository]
+```
+
+Why this matters: [explain whether the exploit preconditions are satisfied in this specific code path]
 
 ### Verdict
 
@@ -187,6 +222,9 @@ If there is a separate vulnerability nearby, mention it separately using languag
 - Consider transitive usage (a file might use a helper that internally uses the vulnerable method)
 - When in doubt, err on the side of caution and mark as `priority:high`
 - Always provide specific file paths and line references in your analysis
+- The PR comment must explain the detection result in prose; labels alone are never enough
+- Always list the sources used to reach the conclusion and summarize what each source contributed
+- Always include repository code snippets for the relevant call sites and exploit preconditions, then explain why those snippets do or do not make the advisory exploitable here
 - Do not modify any code — only add labels and comments
 - Only run the full analysis when the slash command was posted on a pull request comment
 - Do not claim an advisory is exploitable unless the exploit preconditions are evidenced in the current codebase or strongly supported by authoritative references and the observed code path
