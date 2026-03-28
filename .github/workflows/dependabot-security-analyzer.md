@@ -67,19 +67,24 @@ Important: do NOT depend on repository `vulnerability-alerts` APIs for this work
 
 ### 3. Get complete vulnerability details from GitHub Security Advisories
 
-The PR description often lacks technical details. You MUST fetch the full advisory to understand what code patterns are actually vulnerable. Prefer public advisory data that works with the standard workflow token:
+A single package version may have **multiple advisories**. You MUST retrieve all of them and analyze each one against the codebase — do not stop at the first advisory found.
 
-- Use `gh api` to query the GitHub Advisory Database:
+- Query by the CVE or GHSA ID mentioned in the PR if available:
   ```
   gh api graphql -f query='{ securityAdvisories(first: 5, identifier: {type: CVE, value: "CVE-XXXX-XXXXX"}) { nodes { summary description severity vulnerabilities(first: 10) { nodes { package { name ecosystem } vulnerableVersionRange firstPatchedVersion { identifier } } } cwes(first: 5) { nodes { cweId name description } } references { url } } } }'
   ```
-- Alternatively, search by GHSA ID or package name if CVE is not available
-- Extract from the advisory:
+- Also query by package name to discover **all advisories** that affect the current version — there may be more than what the PR mentions:
+  ```
+  gh api graphql -f query='{ securityVulnerabilities(first: 10, package: "[package-name]", ecosystem: NPM) { nodes { advisory { ghsaId summary description severity cwes(first:5) { nodes { cweId name } } references { url } } vulnerableVersionRange firstPatchedVersion { identifier } } } }'
+  ```
+- For each advisory found that affects the installed version, extract:
   - **Vulnerable version range**: Exact versions affected
   - **Vulnerable code patterns**: Specific methods, functions, or usage patterns that trigger the vulnerability
-  - **CWE classification**: Type of vulnerability (e.g., CWE-1321 for prototype pollution)
+  - **CWE classification**: Type of vulnerability
   - **Exploitation conditions**: What input or conditions are required to exploit
   - **References**: Links to original reports, PoCs, or detailed write-ups
+
+**When multiple advisories affect the same version**, analyze each one against the codebase independently. If any of them has an exploitable pattern in the code, the PR should be marked as `🔴 vulnerability:in-use`. Cover all of them in the comment.
 
 Prefer authoritative sources first:
 - GitHub Security Advisory pages
@@ -87,9 +92,9 @@ Prefer authoritative sources first:
 - NVD entries
 - Original vulnerability reports or PoCs
 
-**If the advisory lacks enough technical detail** to identify the specific vulnerable pattern, use the `search` tool to look for additional context — original disclosure reports, PoCs, blog posts, or GitHub issues. Use queries like `"CVE-XXXX-XXXXX" exploit`, `"[package] [version] vulnerability"`, or `"[package] [method] security"`. Only use findings that are corroborated by authoritative references.
+**If an advisory lacks enough technical detail** to identify the specific vulnerable pattern, use the `search` tool to look for additional context — original disclosure reports, PoCs, blog posts, or GitHub issues. Use queries like `"CVE-XXXX-XXXXX" exploit`, `"[package] [version] vulnerability"`, or `"[package] [method] security"`. Only use findings that are corroborated by authoritative references.
 
-**If after exhausting all sources you still cannot determine the specific vulnerable pattern**, do not guess — proceed to step 6 and apply the `🤔 vulnerability:unclear` label instead.
+**If after exhausting all sources you still cannot determine the specific vulnerable pattern for any advisory**, do not guess — proceed to step 6 and apply the `🤔 vulnerability:unclear` label instead.
 
 This step is critical — without knowing the specific vulnerable pattern, you cannot accurately assess if the codebase is affected.
 
