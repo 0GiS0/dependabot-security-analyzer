@@ -26,7 +26,7 @@ engine:
 
 safe-outputs:
   add-labels:
-    allowed: ["🔴 vulnerability:in-use", "🟢 vulnerability:not-in-use", "🚨 priority:high", "🕓 priority:low"]
+    allowed: ["🔴 vulnerability:in-use", "🟢 vulnerability:not-in-use", "🤔 vulnerability:unclear", "🚨 priority:high", "🕓 priority:low"]
     max: 2
   add-comment:
     max: 1
@@ -87,6 +87,10 @@ Prefer authoritative sources first:
 - NVD entries
 - Original vulnerability reports or PoCs
 
+**If the advisory lacks enough technical detail** to identify the specific vulnerable pattern, use the `search` tool to look for additional context — original disclosure reports, PoCs, blog posts, or GitHub issues. Use queries like `"CVE-XXXX-XXXXX" exploit`, `"[package] [version] vulnerability"`, or `"[package] [method] security"`. Only use findings that are corroborated by authoritative references.
+
+**If after exhausting all sources you still cannot determine the specific vulnerable pattern**, do not guess — proceed to step 6 and apply the `🤔 vulnerability:unclear` label instead.
+
 This step is critical — without knowing the specific vulnerable pattern, you cannot accurately assess if the codebase is affected.
 
 ### 4. Analyze the codebase
@@ -114,6 +118,7 @@ Be careful not to overstate exploitability:
 Before adding labels, make sure these labels exist in the repository. If they don't, create them:
 - `🔴 vulnerability:in-use` (color: `d73a4a`, description: "The vulnerable code pattern is actively used")
 - `🟢 vulnerability:not-in-use` (color: `0e8a16`, description: "The vulnerable code pattern is not used")
+- `🤔 vulnerability:unclear` (color: `e4e669`, description: "Could not determine if the vulnerable pattern is used — insufficient advisory data")
 - `🚨 priority:high` (color: `b60205`, description: "High priority — fix immediately")
 - `🕓 priority:low` (color: `c2e0c6`, description: "Low priority — can be deferred")
 
@@ -126,6 +131,9 @@ Based on your analysis:
 
 **If the vulnerable method/pattern is NOT used in the code, or is only used safely, or exploitability is not demonstrated in the current codebase:**
 - Add labels: `🟢 vulnerability:not-in-use` and `🕓 priority:low`
+
+**If the advisory and all available sources do not provide enough technical detail to identify the vulnerable pattern:**
+- Add label: `🤔 vulnerability:unclear`
 
 ### 7. Add a comment with the analysis
 
@@ -183,3 +191,4 @@ If there is a separate vulnerability nearby, mention it separately using languag
 - Only run the full analysis when the slash command was posted on a pull request comment
 - Do not claim an advisory is exploitable unless the exploit preconditions are evidenced in the current codebase or strongly supported by authoritative references and the observed code path
 - Do not conflate adjacent security issues with the vulnerability from the Dependabot PR
+- Only use `🤔 vulnerability:unclear` when the specific vulnerable pattern genuinely cannot be determined after exhausting GitHub Security Advisories, NVD, and web search — not as a shortcut to avoid analysis
