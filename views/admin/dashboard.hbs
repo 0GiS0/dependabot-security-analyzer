@@ -1,0 +1,51 @@
+<h1 class="page-heading">Dashboard</h1>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="value">{{totalPosts}}</div>
+    <div class="label">Total posts</div>
+  </div>
+  <div class="stat-card">
+    <div class="value">{{totalAuthors}}</div>
+    <div class="label">Authors</div>
+  </div>
+  <div class="stat-card">
+    <div class="value">{{totalTags}}</div>
+    <div class="label">Unique tags</div>
+  </div>
+</div>
+
+<div class="form-card" style="margin-bottom:2rem">
+  <h2>📥 Import RSS feed</h2>
+  <form method="POST" action="/admin/feeds/import">
+    <div class="field">
+      <label>Feed URL</label>
+      <input type="url" name="url" placeholder="https://example.com/feed.xml" required>
+    </div>
+    <button type="submit" class="btn">Import</button>
+  </form>
+</div>
+
+<div class="form-card">
+  <h2>📝 New post</h2>
+  <form method="POST" action="/admin/posts">
+    <div class="field">
+      <label>Slug</label>
+      <input type="text" name="slug" placeholder="my-new-post" required>
+    </div>
+    <div class="field">
+      <label>Title</label>
+      <input type="text" name="title" placeholder="My New Post" required>
+    </div>
+    <div class="field">
+      <label>Content (Markdown)</label>
+      <textarea name="content" placeholder="## Hello\n\nWrite your post here..." required></textarea>
+    </div>
+    <button type="submit" class="btn">Publish</button>
+  </form>
+</div>
+
+<script>
+  // Initial state hydrated from server for client-side JS
+  var __STATE__ = {{{initialState}}};
+</script>

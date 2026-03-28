@@ -1,0 +1,24 @@
+{
+  "name": "dependabot-security-analyzer",
+  "version": "1.0.0",
+  "description": "PoC app with intentionally outdated dependencies to test Dependabot security analysis",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "dependencies": {
+    "axios": "0.21.1",
+    "cookie-parser": "^1.4.7",
+    "express": "4.17.1",
+    "handlebars": "4.7.6",
+    "jsonwebtoken": "8.5.1",
+    "lodash": "4.17.20",
+    "marked": "1.0.0",
+    "minimist": "1.2.5",
+    "moment": "2.29.1",
+    "qs": "6.9.3",
+    "semver": "7.3.4",
+    "serialize-javascript": "2.1.2",
+    "xml2js": "0.4.23"
+  }
+}

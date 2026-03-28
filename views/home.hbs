@@ -1,0 +1,26 @@
+<h1 class="page-heading">Latest posts</h1>
+
+<div class="filter-bar">
+  <form method="GET" action="/" style="display:flex;gap:.75rem;flex:1;margin:0">
+    <input type="text" name="filter" placeholder="Filter by tag, e.g. tag=nodejs" value="{{currentFilter}}">
+    <button type="submit">Filter</button>
+  </form>
+</div>
+
+{{#if posts.length}}
+<ul class="post-list">
+  {{#each posts}}
+  <li class="post-card">
+    <h2><a href="/posts/{{slug}}">{{title}}</a></h2>
+    <div class="post-meta">
+      <span>📅 {{formattedDate}}</span>
+      <span>✍️ {{author}}</span>
+      {{#each tags}}<span class="tag">{{this}}</span>{{/each}}
+    </div>
+    <p>{{excerpt}}</p>
+  </li>
+  {{/each}}
+</ul>
+{{else}}
+<p class="empty">No posts found{{#if currentFilter}} for filter "{{currentFilter}}"{{/if}}.</p>
+{{/if}}

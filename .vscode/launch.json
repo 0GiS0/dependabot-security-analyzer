@@ -1,0 +1,44 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "🚀 App: DevBlog",
+            "program": "${workspaceFolder}/src/app.js",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PORT": "3000"
+            },
+            "skipFiles": [
+                "<node_internals>/**",
+                "${workspaceFolder}/node_modules/**/*.js"
+            ],
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "serverReadyAction": {
+                "pattern": "DevBlog running on (https?://\\S+)",
+                "uriFormat": "%s",
+                "action": "startDebugging",
+                "name": "🌐 Open DevBlog in Integrated Browser"
+            },
+            "presentation": {
+                "group": "app",
+                "order": 1,
+                "hidden": false
+            }
+        },
+        {
+            "type": "editor-browser",
+            "name": "🌐 Open DevBlog in Integrated Browser",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}",
+            "presentation": {
+                "group": "app",
+                "order": 2,
+                "hidden": false
+            }
+        }
+    ]
+}

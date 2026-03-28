@@ -1,0 +1,17 @@
+<div class="form-card" style="margin:3rem auto">
+  <h2>🔐 Admin login</h2>
+  {{#if error}}
+  <p style="color:var(--danger);margin-bottom:1rem;font-size:.9rem">{{error}}</p>
+  {{/if}}
+  <form method="POST" action="/admin/login">
+    <div class="field">
+      <label>Username</label>
+      <input type="text" name="username" required autofocus>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" name="password" required>
+    </div>
+    <button type="submit" class="btn">Login</button>
+  </form>
+</div>
