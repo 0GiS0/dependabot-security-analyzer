@@ -16,18 +16,9 @@ tools:
   github: 
     toolsets: [context, repos, pull_requests, security_advisories]
 
-# mcp-servers:
-#   tavily:
-#     command: npx
-#     args: ["-y", "tavily-mcp@latest"]
-#     env:
-#       TAVILY_API_KEY: "${{ secrets.TAVILY_API_KEY }}"
-#     allowed: ["search", "extract"]
-
 network:
   allowed:
     - defaults
-    - "*.tavily.com"
 
 engine: 
   id: copilot
@@ -89,14 +80,6 @@ The PR description often lacks technical details. You MUST fetch the full adviso
   - **CWE classification**: Type of vulnerability (e.g., CWE-1321 for prototype pollution)
   - **Exploitation conditions**: What input or conditions are required to exploit
   - **References**: Links to original reports, PoCs, or detailed write-ups
-
-**If the advisory lacks specific technical details**, use the **Tavily search tool** to find:
-- The original security report or disclosure
-- Proof-of-concept (PoC) code demonstrating the exploit
-- Blog posts or write-ups explaining the vulnerability in detail
-- Stack Overflow or GitHub issues discussing the vulnerability
-
-Search queries like: `"CVE-XXXX-XXXXX" exploit`, `"[package] [version] vulnerability"`, or `"[package] [method] security"` can help find detailed technical information.
 
 Prefer authoritative sources first:
 - GitHub Security Advisory pages
@@ -196,7 +179,6 @@ If there is a separate vulnerability nearby, mention it separately using languag
 - Consider transitive usage (a file might use a helper that internally uses the vulnerable method)
 - When in doubt, err on the side of caution and mark as `priority:high`
 - Always provide specific file paths and line references in your analysis
-- If you use Tavily search, cite only findings that are corroborated by authoritative references
 - Do not modify any code — only add labels and comments
 - Only run the full analysis when the slash command was posted on a pull request comment
 - Do not claim an advisory is exploitable unless the exploit preconditions are evidenced in the current codebase or strongly supported by authoritative references and the observed code path
