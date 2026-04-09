@@ -10,7 +10,7 @@
     "axios": "0.21.1",
     "cookie-parser": "^1.4.7",
     "express": "4.17.1",
-    "handlebars": "4.7.6",
+    "handlebars": "4.7.9",
     "jsonwebtoken": "8.5.1",
     "lodash": "4.17.20",
     "marked": "1.0.0",
